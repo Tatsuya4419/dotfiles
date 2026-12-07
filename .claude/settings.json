@@ -20,8 +20,8 @@
       "Read(**/id_dsa)",
       "Read(**/credentials.json)",
       "Read(**/secret.json)",
-      "Write(**/.env)",
-      "Write(**/*.env)",
+      "Edit(**/.env)",
+      "Edit(**/*.env)",
       "Bash(docker push *)"
     ]
   },
