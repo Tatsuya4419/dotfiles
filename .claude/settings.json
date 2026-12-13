@@ -6,24 +6,41 @@
     "deny": [
       "Bash(rm -f *)",
       "Bash(sudo *)",
-      "Read(**/.env)",
-      "Read(**/*.env)",
+      "Read(//**/.env)",
+      "Read(//**/*.env)",
       "Read(./.venv)",
       "Read(./node_modules)",
-      "Read(**/*.pem)",
-      "Read(**/*.key)",
-      "Read(**/*.crt)",
-      "Read(**/*.cer)",
-      "Read(**/*.p12)",
-      "Read(**/*.pfx)",
-      "Read(**/id_rsa)",
-      "Read(**/id_dsa)",
-      "Read(**/credentials.json)",
-      "Read(**/secret.json)",
-      "Edit(**/.env)",
-      "Edit(**/*.env)",
+      "Read(//**/*.pem)",
+      "Read(//**/*.key)",
+      "Read(//**/*.crt)",
+      "Read(//**/*.cer)",
+      "Read(//**/*.p12)",
+      "Read(//**/*.pfx)",
+      "Read(//**/id_rsa)",
+      "Read(//**/id_dsa)",
+      "Read(//**/credentials.json)",
+      "Read(//**/secret.json)",
+      "Edit(//**/.env)",
+      "Edit(//**/*.env)",
       "Bash(docker push *)"
     ]
   },
-  "theme": "dark"
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true,
+    "filesystem": {
+      "allowWrite": []
+    },
+    "excludedCommands": [],
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "api.github.com"
+      ]
+    }
+  },
+  "theme": "dark",
+  "model": "sonnet"
 }
