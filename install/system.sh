@@ -41,10 +41,12 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
 # user.sh の AWS CLI で落ちた。
 # bubblewrap は codex のサンドボックス実行用（bwrap コマンド）。両系統とも同名で、
 # RHEL 側は EPEL 不要（baseos）。
+# socat は Claude Code のサンドボックスが bubblewrap と併せて必要とする。
+# RHEL 9 / 10 とも EPEL 不要（appstream。コンテナで確認済み）。
 # glances はここに無い。RHEL 側は EPEL を足しても無い（コンテナで確認済み）ため、
 # 両ディストロで揃えられる pipx 経由に統一して user.sh 側で入れる。
-pkgs_apt=(fish tmux npm python3-pip pipx tree python3 vim gh eza zoxide bubblewrap sqlite3 htop btop ripgrep fzf bat fd-find atuin podman direnv lazygit shellcheck miller unzip)
-pkgs_dnf=(fish tmux nodejs-npm python3-pip pipx tree python3 vim-enhanced gh bubblewrap sqlite htop btop ripgrep fzf bat fd-find podman unzip)
+pkgs_apt=(fish tmux npm python3-pip pipx tree python3 vim gh eza zoxide bubblewrap sqlite3 htop btop ripgrep fzf bat fd-find atuin podman direnv lazygit shellcheck miller unzip socat)
+pkgs_dnf=(fish tmux nodejs-npm python3-pip pipx tree python3 vim-enhanced gh bubblewrap sqlite htop btop ripgrep fzf bat fd-find podman unzip socat)
 
 pm="$(detect_pm)"
 case "$pm" in
